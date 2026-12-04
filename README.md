@@ -44,7 +44,7 @@
 
 - **Backend**: Rust with Tauri 2.x
 - **Frontend**: Svelte 5 + TypeScript
-- **Editor**: CodeMirror 6 (via [@altagen/velt-core](https://www.npmjs.com/package/@altagen/velt-core))
+- **Editor**: CodeMirror 6, through Velt's own editor engine (`src/editor`)
 - **Build**: Vite
 
 ## Installation
