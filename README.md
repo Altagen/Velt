@@ -49,13 +49,26 @@
 
 ## Installation
 
-### Prerequisites
+### With Ora (Linux)
+
+```bash
+ora install velt
+```
+
+Ora checks for WebKitGTK and GTK 3 first, and offers to install them. It then runs
+`velt --install`, which adds Velt to the application launcher with its icon; `velt
+--uninstall` removes them. A binary put on `PATH` by hand gets the same with
+`velt --install`.
+
+### From source
+
+#### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18+)
 - [Rust](https://www.rust-lang.org/tools/install)
 - [Tauri prerequisites](https://tauri.app/v2/guides/prerequisites/)
 
-### Setup
+#### Setup
 
 ```bash
 # Clone the repository
@@ -142,6 +155,7 @@ Built packages will be available in `src-tauri/target/release/bundle/`.
 ```
 velt/
 ├── src/                    # Frontend (Svelte)
+│   ├── editor/             # The editor engine (CodeMirror 6), imported as $editor
 │   ├── components/         # UI components
 │   ├── stores/             # Svelte stores
 │   ├── lib/                # Utilities
@@ -149,6 +163,7 @@ velt/
 ├── src-tauri/              # Backend (Rust)
 │   ├── src/
 │   │   ├── main.rs         # CLI entry point
+│   │   ├── install.rs      # --install / --uninstall: launcher entry and icons
 │   │   ├── lib.rs          # Tauri commands
 │   │   └── config.rs       # Configuration management
 │   └── tauri.conf.json     # Tauri configuration

@@ -4,6 +4,9 @@
 use clap::{Parser, Subcommand};
 use std::env;
 
+#[cfg(target_os = "linux")]
+mod install;
+
 #[derive(Parser)]
 #[command(name = "velt")]
 #[command(version = env!("CARGO_PKG_VERSION"))]
@@ -12,6 +15,14 @@ struct Cli {
     /// File(s) to open
     #[arg(value_name = "FILE")]
     files: Vec<String>,
+
+    /// Add Velt to the application launcher, with its icon (Linux)
+    #[arg(long, conflicts_with = "uninstall")]
+    install: bool,
+
+    /// Remove what --install wrote (Linux)
+    #[arg(long)]
+    uninstall: bool,
 
     #[command(subcommand)]
     command: Option<Commands>,
@@ -30,6 +41,10 @@ fn main() {
     if let Some(Commands::Version) = cli.command {
         println!("Velt {}", env!("CARGO_PKG_VERSION"));
         return;
+    }
+
+    if cli.install || cli.uninstall {
+        std::process::exit(desktop_integration(cli.install));
     }
 
     // Set environment variables for Wayland compatibility
@@ -56,4 +71,35 @@ fn main() {
         .collect();
 
     velt_lib::run_with_files(file_paths);
+}
+
+/// `--install` / `--uninstall`: the launcher entry and the icons, then exit.
+#[cfg(target_os = "linux")]
+fn desktop_integration(add: bool) -> i32 {
+    let result = install::Layout::user().and_then(|layout| {
+        if add {
+            let me = env::current_exe().map_err(|e| format!("could not find this binary: {e}"))?;
+            install::install(&layout, &me)
+        } else {
+            install::uninstall(&layout)
+        }
+    });
+    match result {
+        Ok(lines) => {
+            for line in lines {
+                println!("{line}");
+            }
+            0
+        }
+        Err(e) => {
+            eprintln!("velt: {e}");
+            1
+        }
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+fn desktop_integration(_add: bool) -> i32 {
+    eprintln!("velt: --install and --uninstall are for Linux; on macOS, use the .dmg");
+    1
 }
