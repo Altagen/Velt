@@ -1,5 +1,5 @@
 import { writable, get } from 'svelte/store';
-import type { Theme } from '@altagen/velt-core';
+import type { Theme } from '$editor';
 import { loadCurrentTheme, getTheme, setCurrentTheme as saveTheme } from '../lib/theme';
 import { listen } from '@tauri-apps/api/event';
 

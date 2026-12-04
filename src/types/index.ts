@@ -1,5 +1,5 @@
-// Re-export types from velt-core
-export type { Tab, Theme } from '@altagen/velt-core';
+// Re-export types from the editor
+export type { Tab, Theme } from '$editor';
 
 // Velt-specific types
 export interface AppSettings {

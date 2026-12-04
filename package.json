@@ -30,7 +30,12 @@
     "vite": "^7.2.4"
   },
   "dependencies": {
-    "@altagen/velt-core": "^0.1.4",
+    "@codemirror/commands": "^6.7.1",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.5.8",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.35.3",
     "@tauri-apps/api": "^2.10.1",
     "@tauri-apps/plugin-dialog": "^2.6.0",
     "@tauri-apps/plugin-shell": "^2.3.5",
@@ -47,6 +52,7 @@
     "@tiptap/extension-task-item": "^3.22.2",
     "@tiptap/extension-task-list": "^3.20.4",
     "@tiptap/starter-kit": "^3.22.2",
+    "codemirror": "^6.0.1",
     "dompurify": "^3.3.3",
     "highlight.js": "^11.11.1",
     "katex": "^0.16.45",

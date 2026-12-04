@@ -8,7 +8,7 @@
   import { currentTheme } from '../stores/themeStore';
   import { openFindPanel, openReplacePanel } from '../stores/findReplaceStore';
   import { openGoToLine } from '../stores/goToLineStore';
-  import { getFileName } from '@altagen/velt-core';
+  import { getFileName } from '$editor';
   import RecentFilesList from './RecentFilesList.svelte';
   import { invoke } from '@tauri-apps/api/core';
   import { toggleMarkdownMode } from '../stores/markdownPreviewStore';

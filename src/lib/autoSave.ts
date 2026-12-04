@@ -1,4 +1,4 @@
-import { debounce } from '@altagen/velt-core';
+import { debounce } from '$editor';
 import { saveFile } from './fileOperations';
 import { saveTab } from '../stores/appStore';
 
