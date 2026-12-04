@@ -10,7 +10,7 @@
   import { openCloseTabDialog } from '../stores/dialogStore';
   import { toggleMarkdownMode } from '../stores/markdownPreviewStore';
   import { currentTheme } from '../stores/themeStore';
-  import { getFileName } from '@altagen/velt-core';
+  import { getFileName } from '$editor';
   import type { Tab } from '../types';
 
   export let paneId: PaneId;

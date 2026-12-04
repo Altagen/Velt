@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 
@@ -22,7 +23,6 @@ export default defineConfig({
   // (runtime discovery triggers a forced HMR full-reload which crashes webkit2gtk)
   optimizeDeps: {
     include: [
-      '@altagen/velt-core',
       '@codemirror/language-data',
       '@codemirror/lang-angular',
       '@codemirror/lang-cpp',
@@ -51,6 +51,10 @@ export default defineConfig({
   // Better handling of local packages
   resolve: {
     dedupe: ['svelte'],
+    // The editor engine, once the @altagen/velt-core package, now part of Velt.
+    alias: {
+      $editor: fileURLToPath(new URL('./src/editor', import.meta.url)),
+    },
   },
 
   // Preserve method names for Svelte 5 reactive proxy while keeping minification

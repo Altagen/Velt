@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
-  import { VeltEditor, detectLanguageFromPath } from '@altagen/velt-core';
-  import type { Tab } from '@altagen/velt-core';
+  import { VeltEditor, detectLanguageFromPath } from '$editor';
+  import type { Tab } from '$editor';
   import { currentTheme } from '../stores/themeStore';
   import { settings } from '../stores/appStore';
   import FindReplacePanel from './FindReplacePanel.svelte';

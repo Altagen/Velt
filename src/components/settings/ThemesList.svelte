@@ -3,7 +3,7 @@
   import { currentTheme, reloadCurrentTheme } from '../../stores/themeStore';
   import { getTheme, getConfig, saveConfig } from '../../lib/theme';
   import { invoke } from '@tauri-apps/api/core';
-  import type { Theme } from '@altagen/velt-core';
+  import type { Theme } from '$editor';
 
   const dispatch = createEventDispatcher<{
     error: string;

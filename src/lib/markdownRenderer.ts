@@ -4,7 +4,7 @@ import texmath from 'markdown-it-texmath';
 import katex from 'katex';
 import hljs from 'highlight.js/lib/core';
 import DOMPurify from 'dompurify';
-import type { MarkdownPreviewTheme } from '@altagen/velt-core';
+import type { MarkdownPreviewTheme } from '$editor';
 
 // Import languages selectively
 import javascript from 'highlight.js/lib/languages/javascript';
