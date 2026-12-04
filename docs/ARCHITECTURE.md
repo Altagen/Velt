@@ -19,8 +19,8 @@ Velt is built with a clear separation between the reusable editor library and th
 │           │                                              │
 │           ▼                                              │
 │  ┌─────────────────┐                                     │
-│  │   @altagen/     │                                     │
-│  │   velt-core     │  ← npm package (framework-agnostic) │
+│  │   src/editor    │                                     │
+│  │   ($editor)     │  ← the editor engine                │
 │  │                 │                                     │
 │  │  - VeltEditor   │                                     │
 │  │  - Languages    │                                     │
@@ -32,16 +32,16 @@ Velt is built with a clear separation between the reusable editor library and th
 
 ## Components
 
-### @altagen/velt-core
+### The editor engine (`src/editor`, imported as `$editor`)
 
-A framework-agnostic CodeMirror 6 wrapper published on npm. Contains:
+The CodeMirror 6 layer, with no Tauri dependency. It was the `@altagen/velt-core` npm
+package until 0.3.2, when it came back into Velt: Velt was its only user, and every change
+went through a publish and a version bump. Contains:
 
 - **VeltEditor**: Main editor class with all text operations
 - **Languages**: Syntax highlighting for 13+ languages
 - **Themes**: Dynamic theming system
 - **Utilities**: debounce, throttle, file helpers
-
-No Tauri dependencies - can be used in any web project.
 
 ### Frontend (Svelte 5)
 
