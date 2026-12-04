@@ -3,7 +3,7 @@
   import { openCloseTabDialog } from '../stores/dialogStore';
   import { markdownModeSet, toggleMarkdownMode } from '../stores/markdownPreviewStore';
   import { noteModeSet } from '../stores/noteModeStore';
-  import { getFileName } from '@altagen/velt-core';
+  import { getFileName } from '$editor';
   import type { Tab } from '../types';
   import { currentTheme } from '../stores/themeStore';
   import { draggingTabId, getPaneForTab, moveTabToPane, reorderTabInPane } from '../stores/paneStore';

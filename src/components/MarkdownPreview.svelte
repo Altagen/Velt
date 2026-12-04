@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { debounce } from '@altagen/velt-core';
+  import { debounce } from '$editor';
   import { createMarkdownRenderer, sanitizeHtml } from '../lib/markdownRenderer';
   import { currentTheme } from '../stores/themeStore';
   import '../styles/markdownPreview.css';

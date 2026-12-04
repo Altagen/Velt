@@ -3,7 +3,7 @@
   import { currentTheme } from '../../stores/themeStore';
   import { listThemes, getTheme, getConfig } from '../../lib/theme';
   import { invoke } from '@tauri-apps/api/core';
-  import type { Theme } from '@altagen/velt-core';
+  import type { Theme } from '$editor';
   import ThemesList from './ThemesList.svelte';
   import ThemeEditor from './ThemeEditor.svelte';
   import ThemeCreator from './ThemeCreator.svelte';

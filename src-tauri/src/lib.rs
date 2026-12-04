@@ -533,7 +533,7 @@ fn list_imported_fonts() -> Result<Vec<ImportedFont>, String> {
     }
 
     // Sort alphabetically
-    imported_fonts.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    imported_fonts.sort_by_key(|f| f.name.to_lowercase());
 
     Ok(imported_fonts)
 }

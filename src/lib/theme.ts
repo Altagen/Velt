@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { Theme } from '@altagen/velt-core';
+import type { Theme } from '$editor';
 
 export interface AppConfig {
   theme: string;
