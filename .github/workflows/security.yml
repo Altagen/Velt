@@ -23,7 +23,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Task
-        uses: arduino/setup-task@v2
+        uses: arduino/setup-task@v3
         with:
           version: 3.x
 
@@ -58,7 +58,7 @@ jobs:
         run: cargo install cargo-audit
 
       - name: Install Task
-        uses: arduino/setup-task@v2
+        uses: arduino/setup-task@v3
         with:
           version: 3.x
 
@@ -98,7 +98,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Task
-        uses: arduino/setup-task@v2
+        uses: arduino/setup-task@v3
         with:
           version: 3.x
 
