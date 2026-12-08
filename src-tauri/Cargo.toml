@@ -28,6 +28,6 @@ clap = { version = "4.5", features = ["derive"] }
 tauri-plugin-shell = "2"
 
 [target."cfg(target_os = \"linux\")".dependencies]
-webkit2gtk = "2.0"
-gtk = "0.18"
-gdk = "0.18"
+webkit2gtk = "3"
+gtk = "0.19"
+gdk = "0.19"
