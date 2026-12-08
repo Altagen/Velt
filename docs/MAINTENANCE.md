@@ -16,13 +16,10 @@ esbuild in two places:
 
 The plugin 7 goes with Vite 8 (its inspector is pinned to the plugin's major).
 
-## Tauri 2.13
+## TypeScript 7
 
-Tauri 2.13 and `tauri-plugin-dialog` 2.9 move to gtk-rs 0.19. Velt depends on `gtk` and
-`gdk` 0.18 directly (`src-tauri/Cargo.toml`), and one copy of the native GTK library may be
-linked: the crates stay on Tauri 2.12 and the npm packages are pinned to its minor
-(`@tauri-apps/api` and `cli` `~2.12`, `plugin-dialog` `~2.8`) until Velt's GTK code moves to
-0.19. The Tauri CLI refuses a build where the two sides disagree.
+`svelte-check` 4 accepts TypeScript 5 and 6 only (`peerDependencies`), so `npm ci` refuses
+TypeScript 7 beside it. It waits for a `svelte-check` release that takes it.
 
 ## KaTeX 0.19
 
