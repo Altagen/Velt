@@ -1,4 +1,4 @@
-import MarkdownIt from 'markdown-it';
+import MarkdownIt, { type MarkdownIt as MarkdownItInstance } from 'markdown-it';
 import markdownItContainer from 'markdown-it-container';
 import texmath from 'markdown-it-texmath';
 import katex from 'katex';
@@ -111,7 +111,7 @@ function renderAdmonitionIcon(icon: string): string {
   return icon;
 }
 
-export function createMarkdownRenderer(theme?: MarkdownPreviewTheme | null): MarkdownIt {
+export function createMarkdownRenderer(theme?: MarkdownPreviewTheme | null): MarkdownItInstance {
   const md = new MarkdownIt({
     html: true,
     linkify: true,
